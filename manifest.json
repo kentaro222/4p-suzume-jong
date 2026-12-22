@@ -1,10 +1,10 @@
 {
-  "name": "4人打ち すずめ雀",
+  "name": "すずめ雀 西遊記編",
   "short_name": "すずめ雀",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#102a29",
-  "theme_color": "#102a29",
+  "background_color": "#172449",
+  "theme_color": "#172449",
   "icons": [
     {
       "src": "icon-192.png",

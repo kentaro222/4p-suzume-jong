@@ -1,5 +1,5 @@
  
-const CACHE_NAME = 'suzume-jan-v9';
+const CACHE_NAME = 'suzume-jan-v10';
 
 // キャッシュするファイルのリスト
 const urlsToCache = [
@@ -7,6 +7,7 @@ const urlsToCache = [
   './index.html',
   './guide.html',
   './style.css', './rules.js', './game.js', './cpu.js', './ui.js',
+  './party.webp', './DotGothic16-Regular.ttf', './dusk.svg', './stars.svg',
   './tiles.png', './icon-192.png', './icon-512.png',
   './manifest.json',
   './sw.js'

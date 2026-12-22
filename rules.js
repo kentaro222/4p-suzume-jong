@@ -137,7 +137,7 @@ function makeDeck() {
 const same = (a,b) => a.type === b.type && a.val === b.val;
 const blocked = (p,t) => p.discards.some(d => same(d,t));
 const rank = (scores,i) => 1 + scores.filter(s => s > scores[i]).length;
-const names = ['あなた','ソウ','アカネ','ゲン'];
+const names = ['三蔵','悟空','八戒','悟浄'];
 const styles = ['','速攻','高打点','守備'];
 const levels = ['初級','中級','上級'];
 
