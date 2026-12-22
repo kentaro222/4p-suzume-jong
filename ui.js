@@ -43,9 +43,9 @@ function seat(i) {
     }).join('');
     const delta=g.result?.delta[i];
     return `<article class="${i?'cpu':'player'} ${active?'active':''}">
-      <div class="person">${portrait(i)}<div><b>${names[i]}</b> ${g.currentDealer===i?'<em>親</em>':''}
-        <small>${i?styles[i]:'あなた '+rank(scoresOf(g),0)+'位'}</small></div></div>
-      <div class="score">${p.score}<small> 点</small>${delta?`<small class="${delta>0?'plus':'minus'}">${signed(delta)}</small>`:''}</div>
+      <div class="status"><div class="person">${portrait(i)}<div><b>${names[i]}</b> ${g.currentDealer===i?'<em>親</em>':''}
+        <small>${i?styles[i]:'1P '+rank(scoresOf(g),0)+'位'}</small></div></div>
+      <div class="score">${p.score}<small> 点</small>${delta?`<small class="${delta>0?'plus':'minus'}">${signed(delta)}</small>`:''}</div></div>
       <div class="river">${p.discards.map((t,k)=>`<span class="${g.lastDiscard?.from===i && k===p.discards.length-1?'recent':''}">${tile(t)}</span>`).join('')}</div>
       <div class="hand">${hand}</div></article>`;
 }
@@ -60,16 +60,16 @@ function controls() {
         <button id="pass">見逃す</button><button class="gold" id="ron">ロン ${candidates(g).find(w=>!w.i).points}点</button>`;
     if (!mine()) return names[g.currentTurn]+' が考え中…';
     const w=selfWin(g);
-    return w.points?`手牌を切って続行もできます<button id="tsumo" class="gold">ツモ ${w.points}点</button>`:'あなたの番です　捨てる牌を選んでください';
+    return w.points?`手牌を切って続行もできます<button id="tsumo" class="gold">ツモ ${w.points}点</button>`:'悟空の番です　捨てる牌を選んでください';
 }
 
 function render() {
     $('info').innerHTML=`<div><small>四人打ち　${levels[g.level]}</small><h2>${roundName(g.round)}</h2>
       <div class="progress">${Array.from({length:16},(_,i)=>`<i class="${i<=g.round?'lit':''}"></i>`).join('')}</div></div>
       <div class="wall"><span>ドラ</span>${tile(g.doraTile)}<span>残り</span><strong>${g.deck.length}</strong>枚</div>`;
-    $('board').innerHTML=`<div class="labels"><span>対局者</span><span>持ち点</span><span>捨て牌</span><span>手牌</span></div>
+    $('board').innerHTML=`<div class="labels"><span>対局者　持ち点</span><span>捨て牌</span><span>手牌</span></div>
       ${[1,2,3,0].map(seat).join('')}<div class="actions" role="status">${controls()}</div>`;
-    $('record').innerHTML=`<div class="row"><b>対局ログ</b><button id="history">局履歴 〉</button></div>
+    $('record').innerHTML=`<div class="row"><b>対局記録</b><button id="history">局履歴 〉</button></div>
       <div class="entries">${g.result?`<button id="show">${g.result.kind}　精算を見る 〉</button>`:''}
       ${g.log.map((e,k)=>`<div><small>${String(g.log.length-k).padStart(2,'0')}</small>${names[e.from]}${tile(e.tile)}${tileName(e.tile)}</div>`).join('')}
       <p>${roundName(g.round)}　親は${names[g.currentDealer]}です</p></div>`;
@@ -130,7 +130,7 @@ function showRound() {
 function settings() {
     openPanel('対局設定',`<h3>CPUの強さ</h3>${['手牌の形を優先','待ちと安全度を考慮','点差と放銃リスクをより重視'].map((desc,i)=>
         `<label><input type="radio" name="level" value="${i}" ${i===g.level?'checked':''}> ${levels[i]}　<small>${desc}</small></label>`).join('')}
-        <h3>西遊記の一行</h3>
+        <h3>対局者</h3>
         <div class="party">${names.map((name,i)=>`<div>${portrait(i)}${name}<small>${styles[i]||'あなた'}</small></div>`).join('')}</div>
         <p>初級では守備判断は行いません。</p>
         <p>${g.phase==='final'?'':'開始すると現在の対局は破棄されます。'}通算戦績は残ります。</p><button class="gold" id="restart">新しい対局を始める</button>`);

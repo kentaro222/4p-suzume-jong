@@ -1,5 +1,5 @@
  
-const CACHE_NAME = 'suzume-jan-v11';
+const CACHE_NAME = 'suzume-jan-v12';
 
 // キャッシュするファイルのリスト
 const urlsToCache = [
@@ -7,7 +7,7 @@ const urlsToCache = [
   './index.html',
   './guide.html',
   './style.css', './rules.js', './game.js', './cpu.js', './ui.js',
-  './party.webp', './DotGothic16-Regular.ttf', './dusk.svg', './stars.svg',
+  './heroes.png', './DotGothic16-Regular.ttf',
   './tiles.png', './icon-192.png', './icon-512.png',
   './manifest.json',
   './sw.js'
@@ -19,7 +19,7 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME)
       .then(cache => {
         console.log('Opened cache');
-        return cache.addAll(urlsToCache);
+        return cache.addAll(urlsToCache).then(() => self.skipWaiting());
       })
   );
 });

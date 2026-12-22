@@ -1,10 +1,10 @@
 {
-  "name": "すずめ雀 西遊記編",
+  "name": "すずめ雀",
   "short_name": "すずめ雀",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#172449",
-  "theme_color": "#172449",
+  "background_color": "#16131c",
+  "theme_color": "#16131c",
   "icons": [
     {
       "src": "icon-192.png",
