@@ -1,13 +1,13 @@
  
-const CACHE_NAME = 'suzume-jan-v7';
+const CACHE_NAME = 'suzume-jan-v8';
 
 // キャッシュするファイルのリスト
 const urlsToCache = [
   './',
   './index.html',
   './guide.html',
-  './DotGothic16-Regular.ttf',
-  './tiles.png',
+  './style.css', './rules.js', './game.js', './cpu.js', './ui.js',
+  './tiles.png', './icon-192.png', './icon-512.png',
   './manifest.json',
   './sw.js'
 ];
@@ -26,7 +26,7 @@ self.addEventListener('install', event => {
 // ネットワークリクエスト時にキャッシュを返す（オフライン対応）
 self.addEventListener('fetch', event => {
   event.respondWith(
-    caches.match(event.request)
+    caches.open(CACHE_NAME).then(cache => cache.match(event.request))
       .then(response => {
         // キャッシュに存在する場合はそれを返す
         if (response) {
@@ -44,7 +44,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
+          if (cacheName.startsWith('suzume-jan-') && cacheWhitelist.indexOf(cacheName) === -1) {
             return caches.delete(cacheName);
           }
         })

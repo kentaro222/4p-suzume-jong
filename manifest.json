@@ -3,8 +3,8 @@
   "short_name": "すずめ雀",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#3b9e2b",
-  "theme_color": "#3b9e2b",
+  "background_color": "#102a29",
+  "theme_color": "#102a29",
   "icons": [
     {
       "src": "icon-192.png",
