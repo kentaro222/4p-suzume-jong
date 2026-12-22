@@ -1,5 +1,5 @@
  
-const CACHE_NAME = 'suzume-jan-v12';
+const CACHE_NAME = 'suzume-jan-v13';
 
 // キャッシュするファイルのリスト
 const urlsToCache = [

@@ -8,9 +8,7 @@ function chooseDiscard({hand, rivers, scores, seat, dealer, dora, remaining, rou
     const unseen = pool.filter((t,i)=>pool.findIndex(x=>same(x,t)&&x.red===t.red)===i);
     const late = round>=12;
     const lead = scores[seat]-Math.max(...scores.filter((_,i)=>i!==seat));
-    const speed = seat===1 ? 1.4 : 1;
-    const value = seat===2 ? 1.65 : 1;
-    const defense = seat===3 ? 1.65 : seat===1 ? .7 : 1;
+    const {speed,value,defense} = profiles[seat];
     const urgency = late && lead<0 ? (round===15 ? 2 : 1.3) : 1;
     const protect = late && lead>0 ? (round===15 ? 3 : 1.6) : 1;
     const bonus = t => Number(t.red || t.type==='chun')+Number(same(t,dora));

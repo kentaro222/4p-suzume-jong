@@ -138,7 +138,13 @@ const same = (a,b) => a.type === b.type && a.val === b.val;
 const blocked = (p,t) => p.discards.some(d => same(d,t));
 const rank = (scores,i) => 1 + scores.filter(s => s > scores[i]).length;
 const names = ['悟空','三蔵','八戒','悟浄'];
-const styles = ['','速攻','高打点','守備'];
+const profiles = [
+    {label:'', speed:1, value:1, defense:1},
+    {label:'守備', speed:1, value:1, defense:1.65},
+    {label:'高打点', speed:1, value:1.65, defense:1},
+    {label:'速攻', speed:1.4, value:1, defense:.7}
+];
+const styles = profiles.map(p=>p.label);
 const levels = ['初級','中級','上級'];
 
 function candidates(g) {

@@ -10,6 +10,12 @@ const math=Object.create(Math,{random:{value:random}});
 vm.runInNewContext(core+`
 const t=(val,red=false)=>({type:'souzu',val,red});
 const hand=(...vals)=>vals.map(x=>t(x));
+// Two opponents discarded 3. Sanzo prioritizes safety while Gojo keeps the sequence.
+const choice=seat=>chooseDiscard({seat,hand:hand(2,3,4,5,6,9),rivers:[hand(3),[],hand(3),[]],
+    scores:[40,40,40,40],dealer:0,dora:t(8),remaining:10,round:4,level:2});
+assert.equal(names[0],"悟空");
+assert.equal(choice(names.indexOf("三蔵")),1);
+assert.equal(choice(names.indexOf("悟浄")),5);
 assert.equal(checkWin(hand(2,3,4,5,6,7),true,t(1)).points,0);
 assert.equal(checkWin(hand(2,3,4,6,6,6),true,t(6)).points,15);
 assert.equal(checkWin(hand(1,1,1,9,9,9),false,t(1)).points,19);
