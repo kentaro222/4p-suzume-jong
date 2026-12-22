@@ -3,8 +3,8 @@
   "short_name": "すずめ雀",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#16131c",
-  "theme_color": "#16131c",
+  "background_color": "#1c1924",
+  "theme_color": "#9e1631",
   "icons": [
     {
       "src": "icon-192.png",
@@ -18,5 +18,12 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "lang": "ja",
+  "dir": "ltr",
+  "description": "悟空になって三蔵、八戒、悟浄と全16局を戦う、ドット絵の四人打ちすずめ雀。",
+  "scope": "./",
+  "categories": [
+    "games"
   ]
 }

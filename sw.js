@@ -1,55 +1,46 @@
- 
-const CACHE_NAME = 'suzume-jan-v13';
-
-// キャッシュするファイルのリスト
-const urlsToCache = [
-  './',
-  './index.html',
-  './guide.html',
-  './style.css', './rules.js', './game.js', './cpu.js', './ui.js',
-  './heroes.png', './DotGothic16-Regular.ttf',
-  './tiles.png', './icon-192.png', './icon-512.png',
-  './manifest.json',
-  './sw.js'
+// 一式の取得が完了するまで、現在のバージョンで対局を続ける。
+const PREFIX = 'suzume-jan-';
+const CACHE = PREFIX + 'v14';
+const root = self.registration.scope;
+const files = [
+  'index.html', 'guide.html', 'manifest.json', 'style.css',
+  'rules.js', 'cpu.js', 'game.js', 'ui.js',
+  'heroes.png', 'tiles.png', 'DotGothic16-Regular.ttf',
+  'icon-192.png', 'icon-512.png'
 ];
+const urls = new Set(files.map(file => new URL(file, root).href));
+const home = new URL('index.html', root).href;
 
-// インストール時にファイルをキャッシュ
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Opened cache');
-        return cache.addAll(urlsToCache).then(() => self.skipWaiting());
-      })
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // 更新時にブラウザの古い HTTP キャッシュを再利用しない。
+    await cache.addAll([...urls].map(url => new Request(url, {cache: 'reload'})));
+    await self.skipWaiting();
+  })());
 });
 
-// ネットワークリクエスト時にキャッシュを返す（オフライン対応）
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.open(CACHE_NAME).then(cache => cache.match(event.request))
-      .then(response => {
-        // キャッシュに存在する場合はそれを返す
-        if (response) {
-          return response;
-        }
-        return fetch(event.request);
-      })
-  );
-});
-
-// 古いキャッシュを削除
 self.addEventListener('activate', event => {
-  const cacheWhitelist = [CACHE_NAME];
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheName.startsWith('suzume-jan-') && cacheWhitelist.indexOf(cacheName) === -1) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
-  );
+  event.waitUntil((async () => {
+    await self.clients.claim();
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith(PREFIX) && key !== CACHE)
+      .map(key => caches.delete(key)));
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  // トップとホーム画面からの起動に同じ HTML を使う。
+  url.search = '';
+  url.hash = '';
+  const key = url.href === root ? home : url.href;
+  if (!urls.has(key)) return;
+  event.respondWith((async () => {
+    const cached = await caches.match(key, {cacheName: CACHE});
+    return cached || fetch(request);
+  })());
 });

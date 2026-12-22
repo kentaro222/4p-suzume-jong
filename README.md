@@ -89,4 +89,4 @@ Suzumejong against the CPU
 
 16局完走時に、このブラウザの localStorage に通算戦績と最高得点の和了手を記録します。途中で新しい対局を開始しても通算戦績は残ります。旧版の途中データは初回起動時に引き継ぎ、局別の成績は再開以降を集計します。
 
-開発時はリポジトリ直下で `python -m http.server 8000` を実行し、ブラウザで http://localhost:8000/ を開きます。テストは `node tests/game.cjs` で実行できます。静的ファイルを更新するときは sw.js のキャッシュ名も更新してください。
+開発時はリポジトリ直下で `python -m http.server 8000` を実行し、ブラウザで http://localhost:8000/ を開きます。テストは `node tests/game.cjs` で実行できます。オフライン起動と更新のテストは `node tests/pwa.cjs` で実行できます。静的ファイルを更新するときは sw.js の CACHE のバージョンを上げ、新しいファイルは files に追加してください。
