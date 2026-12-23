@@ -29,7 +29,7 @@ vm.runInNewContext(fs.readFileSync('sw.js','utf8'), {
         }
       }};
     },
-    keys: async () => [name,'suzume-jan-v13','another-app'],
+    keys: async () => [name,'suzume-jan-v14','another-app'],
     delete(key) { deleted.push(key); },
     match(key, opts) {
       assert.equal(opts.cacheName,name);
@@ -56,7 +56,7 @@ function request(path, method='GET') {
   await lifecycle('install');
   await lifecycle('activate');
   assert(ready && claimed);
-  assert.deepEqual(deleted,['suzume-jan-v13']);
+  assert.deepEqual(deleted,['suzume-jan-v14']);
   assert.equal(new URL(manifest.scope,root).href,root);
   assert.equal(await request(manifest.start_url),root+'index.html');
   assert.equal(await request('./?source=home'),root+'index.html');
