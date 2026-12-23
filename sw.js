@@ -1,6 +1,6 @@
 // 一式の取得が完了するまで、現在のバージョンで対局を続ける。
 const PREFIX = 'suzume-jan-';
-const CACHE = PREFIX + 'v15';
+const CACHE = PREFIX + 'v16';
 const root = self.registration.scope;
 const files = [
   'index.html', 'guide.html', 'manifest.json', 'style.css',

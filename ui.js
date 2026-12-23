@@ -44,7 +44,7 @@ function seat(i) {
     const delta=g.result?.delta[i];
     return `<article class="${i?'cpu':'player'} ${active?'active':''}">
       <div class="status"><div class="person">${portrait(i)}<div><b>${names[i]}</b> ${g.currentDealer===i?'<em>親</em>':''}
-        <small>${i?styles[i]:'1P '+rank(scoresOf(g),0)+'位'}</small></div></div>
+        ${i===0?'<small>1P '+rank(scoresOf(g),0)+'位</small>':''}</div></div>
       <div class="score">${p.score}<small> 点</small>${delta?`<small class="${delta>0?'plus':'minus'}">${signed(delta)}</small>`:''}</div></div>
       <div class="river">${p.discards.map((t,k)=>`<span class="${g.lastDiscard?.from===i && k===p.discards.length-1?'recent':''}">${tile(t)}</span>`).join('')}</div>
       <div class="hand">${hand}</div></article>`;
@@ -117,7 +117,6 @@ function results() {
     const scores=scoresOf(g);
     openPanel('最終結果',`<p>${levels[g.level]}　全16局</p>`+
         [0,1,2,3].sort((a,b)=>scores[b]-scores[a]).map(i=>`<div class="row ${i===0?'plus':''}">${rank(scores,i)}位 ${portrait(i)} ${names[i]}<b>${scores[i]}点</b></div>`).join('')+
-        (g.partial?'<p>旧版からの再開後に記録した局のみ集計しています。</p>':'')+
         statsHTML(g.stats)+'<details><summary>局ごとの収支</summary>'+historyHTML()+'</details><button class="gold" id="again">もう一戦</button>');
 }
 function showRound() {
@@ -125,14 +124,13 @@ function showRound() {
     openPanel(roundName(g.round)+'　'+(r?.kind||'終了'),r?
         (r.from!==null?'<p>放銃　'+names[r.from]+'</p>':'')+
         r.wins.map(w=>`<h3>${names[w.i]}　${w.points}点（受取 ${w.paid}点）</h3><div class="winning">${tiles(w.hand)}</div><p>${w.yaku.join(' ・ ')}</p>`).join('')+
-        r.delta.map((d,i)=>`<div class="row">${names[i]}<b>${signed(d)}点</b></div>`).join(''):'旧版の精算記録はありません。');
+        r.delta.map((d,i)=>`<div class="row">${names[i]}<b>${signed(d)}点</b></div>`).join(''):'この局の精算記録はありません。');
 }
 function settings() {
     openPanel('対局設定',`<h3>CPUの強さ</h3>${['手牌の形を優先','待ちと安全度を考慮','点差と放銃リスクをより重視'].map((desc,i)=>
         `<label><input type="radio" name="level" value="${i}" ${i===g.level?'checked':''}> ${levels[i]}　<small>${desc}</small></label>`).join('')}
         <h3>対局者</h3>
-        <div class="party">${names.map((name,i)=>`<div>${portrait(i)}${name}<small>${styles[i]||'あなた'}</small></div>`).join('')}</div>
-        <p>初級では守備判断は行いません。</p>
+        <div class="party">${names.map((name,i)=>`<div>${portrait(i)}${name}${i===0?'<small>あなた</small>':''}</div>`).join('')}</div>
         <p>${g.phase==='final'?'':'開始すると現在の対局は破棄されます。'}通算戦績は残ります。</p><button class="gold" id="restart">新しい対局を始める</button>`);
 }
 document.addEventListener('click',e=>{
@@ -143,7 +141,7 @@ document.addEventListener('click',e=>{
         return update();
     }
     switch (b.id) {
-        case 'stats': return openPanel('通算戦績','<p>この端末で終了した対局を集計。旧版から引き継いだ対局の局別成績は再開後のみです。</p>'+statsHTML(state.total,true));
+        case 'stats': return openPanel('通算戦績','<p>この端末で終了した対局を集計しています。</p>'+statsHTML(state.total,true));
         case 'history': return openPanel('局履歴',historyHTML());
         case 'details': case 'show': return showRound();
         case 'settings': return settings();
