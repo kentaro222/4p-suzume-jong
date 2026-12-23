@@ -86,9 +86,11 @@ small,.score small,.wall span:not(.tile){font-size:14px;color:var(--soft)}
 .wall{margin-top:20px;gap:6px;font-size:14px}
 .wall strong{font-size:30px;color:var(--gold)}
 .wall .tile{--w:48px;margin-right:auto}
-#record{display:flex;flex-direction:column;min-height:0}
+/* The board sets the grid height. The log never contributes its content height. */
+#record{display:flex;flex-direction:column;min-height:0;contain:size}
+#record .row{flex:none}
 #record button{font-size:14px;padding:6px 8px}
-.entries{flex:1;height:0;overflow:auto;margin-top:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.entries{flex:1 1 0px;min-height:0;overflow:auto;overflow-anchor:none;scrollbar-gutter:stable;margin-top:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .entries>div,.entries p,.row{border-bottom:2px solid var(--line);padding:9px 0;gap:10px;font-size:15px}
 .entries .tile{--w:26px;margin-left:auto}
 .entries p,dialog p{color:var(--soft);font-size:14px}
@@ -130,6 +132,15 @@ label:has(:checked){border-color:var(--gold);background:#312b40}
  .river{--w:32px}
  .player{grid-template-columns:196px 1fr}
 }
+@media(min-width:741px){
+ .entries{overscroll-behavior-y:contain}
+}
+@media(min-width:1041px) and (max-height:780px){
+ body:not(.guide){padding-block:10px}
+ header{padding-block:5px;margin-bottom:14px}
+ article{min-height:94px;padding-block:6px}
+ .player{padding-block:8px 14px}
+}
 @media(max-width:1040px){
  body{padding:16px}
  main{display:flex;flex-direction:column;gap:16px}
@@ -138,7 +149,8 @@ label:has(:checked){border-color:var(--gold);background:#312b40}
  .progress{min-width:146px}
  .wall{margin:0;gap:10px}
  .wall .tile{--w:40px;margin-right:16px}
- .entries{flex:auto;height:auto;max-height:200px}
+ #record{contain:none}
+ .entries{flex:none;height:200px}
  .hand{--w:clamp(24px,3vw,32px)}
  article{min-height:90px}
 }

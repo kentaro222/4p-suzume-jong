@@ -84,6 +84,21 @@ const context={
 function load(){
     vm.runInNewContext(core+'\n'+script('ui'),{...context});
 }
+// Simulate prepending records while reading an older entry.
+const entries=context.document.getElementById('entries');
+Object.defineProperty(entries,'scrollHeight',{get(){
+    return (this.innerHTML.match(/<div>/g)||[]).length*50+40;
+}});
+const ui=vm.createContext({...context});
+vm.runInContext(core+'\n'+script('ui'),ui);
+const appendLog="g.log.unshift({from:1,tile:g.doraTile}); renderLog()";
+vm.runInContext(appendLog,ui);
+assert.equal(entries.scrollTop,0);
+entries.scrollTop=20;
+vm.runInContext(appendLog,ui);
+assert.equal(entries.scrollTop,70);
+vm.runInContext('g.log=[];renderLog()',ui);
+assert.equal(entries.scrollTop,0);
 load();
 const data=()=>JSON.parse(storage.get('suzume.v8'));
 function click(id,drop) {

@@ -69,12 +69,22 @@ function render() {
       <div class="wall"><span>ドラ</span>${tile(g.doraTile)}<span>残り</span><strong>${g.deck.length}</strong>枚</div>`;
     $('board').innerHTML=`<div class="labels"><span>対局者　持ち点</span><span>捨て牌</span><span>手牌</span></div>
       ${[1,2,3,0].map(seat).join('')}<div class="actions" role="status">${controls()}</div>`;
-    $('record').innerHTML=`<div class="row"><b>対局記録</b><button id="history">局履歴 〉</button></div>
-      <div class="entries">${g.result?`<button id="show">${g.result.kind}　精算を見る 〉</button>`:''}
-      ${g.log.map((e,k)=>`<div><small>${String(g.log.length-k).padStart(2,'0')}</small>${names[e.from]}${tile(e.tile)}${tileName(e.tile)}</div>`).join('')}
-      <p>${roundName(g.round)}　親は${names[g.currentDealer]}です</p></div>`;
+    renderLog();
     schedule();
 }
+
+function renderLog() {
+    const entries=$('entries');
+    // 読み返している間だけ、先頭に追加された行の高さを補正する。
+    const reading=entries.scrollTop>0 && entries.roundLog===g.log;
+    const offset=reading ? entries.scrollHeight-entries.scrollTop : 0;
+    entries.roundLog=g.log;
+    entries.innerHTML=`${g.result?`<button id="show">${g.result.kind}　精算を見る 〉</button>`:''}
+      ${g.log.map((e,k)=>`<div><small>${String(g.log.length-k).padStart(2,'0')}</small>${names[e.from]}${tile(e.tile)}${tileName(e.tile)}</div>`).join('')}
+      <p>${roundName(g.round)}　親は${names[g.currentDealer]}です</p>`;
+    entries.scrollTop=reading ? entries.scrollHeight-offset : 0;
+}
+
 function schedule() {
     clearTimeout(timer);
     if (!$('modal').open && g.phase==='play' && g.currentTurn)

@@ -25,7 +25,10 @@
 <main>
   <section id="info"></section>
   <section id="board" aria-label="対局卓"></section>
-  <section id="record"></section>
+  <section id="record">
+    <div class="row"><b>対局記録</b><button id="history">局履歴 〉</button></div>
+    <div id="entries" class="entries" tabindex="0" role="region" aria-label="対局記録"></div>
+  </section>
 </main>
 <dialog id="modal"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><div id="content"></div></dialog>
 <script src="rules.js"></script>
